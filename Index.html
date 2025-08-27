@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIASdev</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      overflow: hidden;
+    }
+    .view {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: translateY(30px);
+      pointer-events: none;
+    }
+    .view.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+    .title {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #b30000;
+      text-shadow: 0 0 15px #ff0000;
+    }
+    .login-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 90%;
+      max-width: 300px;
+    }
+    input {
+      padding: 12px;
+      border: 2px solid #b30000;
+      border-radius: 8px;
+      background: #111;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus {
+      border-color: #ff1a1a;
+      box-shadow: 0 0 10px #ff1a1a;
+    }
+    .btn {
+      padding: 12px;
+      background: #b30000;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn:hover {
+      background: #ff1a1a;
+      transform: scale(1.05);
+    }
+    .status {
+      font-size: 0.9rem;
+      text-align: center;
+      min-height: 20px;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: #888;
+      text-align: center;
+    }
+    .subtitle {
+      font-size: 2rem;
+      color: #ff1a1a;
+      margin-bottom: 15px;
+    }
+    .intro {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+    }
+    .timeline {
+      max-width: 600px;
+      text-align: left;
+      background: #111;
+      padding: 20px;
+      border-left: 3px solid #b30000;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(255,0,0,0.3);
+    }
+    .timeline h3 {
+      color: #ff1a1a;
+      margin-bottom: 10px;
+    }
+    .timeline ul {
+      list-style: none;
+    }
+    .timeline li {
+      margin-bottom: 15px;
+    }
+    .timeline span {
+      color: #ff4d4d;
+      font-weight: bold;
+    }
+    @media (max-width: 600px) {
+      .title { font-size: 2.2rem; }
+      .subtitle { font-size: 1.5rem; }
+      .intro { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela 1 -->
+  <section id="view-gate" class="view active">
+    <h1 class="title">DIASdev</h1>
+    <div class="login-box">
+      <input id="pass" type="password" placeholder="Digite a senha">
+      <button class="btn" id="btn-enter">Entrar</button>
+      <div class="status" id="status"></div>
+      <div class="hint">Dica: a senha é DIAS123</div>
+    </div>
+  </section>
+
+  <!-- Tela 2 -->
+  <section id="view-main" class="view">
+    <h2 class="subtitle">De DIASdev para Mah</h2>
+    <p class="intro">Minha jornada fictícia desde 2017 🚀</p>
+    <div class="timeline">
+      <h3>Carreira</h3>
+      <ul>
+        <li><span>2017:</span> Comecei a programar em C e montei meus primeiros projetos de console.</li>
+        <li><span>2018:</span> Criei meu primeiro site pessoal e entrei em freelas de front-end.</li>
+        <li><span>2019:</span> Participei de hackathons e ganhei destaque em projetos open-source.</li>
+        <li><span>2020:</span> Trabalhei em apps mobile fictícios para empresas imaginárias de tecnologia.</li>
+        <li><span>2021:</span> Fundei a “RedBlood Tech”, startup fictícia premiada internacionalmente.</li>
+        <li><span>2022:</span> Liderei um time em projetos globais de IA e Machine Learning.</li>
+        <li><span>2023:</span> Palestrante em conferências internacionais fictícias de tecnologia.</li>
+        <li><span>2024:</span> Lancei frameworks open-source utilizados por milhares de devs.</li>
+        <li><span>2025:</span> DIASdev se torna referência no mundo tech (ficção, mas quem sabe 😎).</li>
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    const input = document.getElementById("pass");
+    const button = document.getElementById("btn-enter");
+    const status = document.getElementById("status");
+    const gate = document.getElementById("view-gate");
+    const main = document.getElementById("view-main");
+
+    function checkPassword() {
+      if (input.value === "DIAS123") {
+        gate.classList.remove("active");
+        main.classList.add("active");
+        status.textContent = "";
+      } else {
+        status.textContent = "Senha incorreta!";
+        status.style.color = "red";
+      }
+    }
+
+    button.addEventListener("click", checkPassword);
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+  </script>
+</body>
+</html>
